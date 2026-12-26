@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane stylesheets="@../../../buyer_dashboard.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.food_app_frontend.RestaurantMenuPageController">
+    <left>
+        <VBox fx:id="menuVBox" alignment="TOP_RIGHT" prefWidth="200" spacing="10" style="-fx-background-color: #f5c1f2;">
+            <padding><Insets bottom="20" left="10" right="10" top="20" /></padding>
+            <children>
+                <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="منوها" />
+            </children>
+        </VBox>
+    </left>
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER">
+            <content>
+                <FlowPane fx:id="foodFlowPane" hgap="20" vgap="20">
+                    <padding>
+                        <Insets bottom="20" left="20" right="20" top="20" />
+                    </padding>
+                </FlowPane>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>

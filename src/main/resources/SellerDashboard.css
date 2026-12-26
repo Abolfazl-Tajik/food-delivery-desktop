@@ -1,0 +1,106 @@
+/* SellerDashboard.css */
+
+/* --- تم SnappFood: صورتی شاد و سفید (تکرار برای دسترسی آسان اگر بیس جداگانه ندارید) --- */
+/* اگر یک فایل CSS پایه (مثلاً base.css) دارید که این رنگ‌ها را تعریف می‌کند،
+   می‌توانید این بخش را حذف کنید و base.css را در FXML ایمپورت کنید. */
+.color-primary {
+    -fx-background-color: #f17676;
+}
+.color-primary-light {
+    -fx-background-color: #FEEAEA;
+}
+.color-primary-dark {
+    -fx-background-color: #E75480;
+}
+.color-accent {
+    -fx-background-color: #f56c6c;
+}
+
+.text-dark {
+    -fx-text-fill: #333333;
+}
+.text-medium {
+    -fx-text-fill: #555555;
+}
+.text-light {
+    -fx-text-fill: #888888;
+}
+.text-white {
+    -fx-text-fill: white;
+}
+.text-error {
+    -fx-text-fill: red;
+}
+
+
+/* برای پنل سمت چپ (side menu) که لیست رستوران‌ها رو داره */
+.main-pane {
+    -fx-background-color: white;
+    -fx-border-color: #E0E0E0; /* بوردر خاکستری کم‌رنگ برای جدا کردن */
+    -fx-border-width: 0 1 0 0; /* بوردر فقط در سمت راست */
+}
+
+/* برای ناحیه مرکزی که محتوای دینامیک (FoodManagement, Orders) در آن لود می‌شود */
+.content-pane {
+    -fx-background-color: white;
+}
+
+/* --- استایل‌دهی به دکمه‌ها (می‌تواند در یک CSS پایه باشد) --- */
+.button {
+    -fx-background-color: #f17676;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-padding: 8px 15px;
+    -fx-cursor: hand;
+}
+.button:hover {
+    -fx-background-color: #f56c6c;
+}
+.button:pressed {
+    -fx-background-color: #D34C7A;
+}
+
+/* --- استایل‌دهی به Label های عنوان --- */
+.title-label {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+}
+.subtitle-label {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #555555;
+}
+/* می‌توانید برای Label های عادی‌تر هم استایل body-label اضافه کنید */
+
+
+/* --- استایل‌دهی به ListView (برای لیست رستوران‌ها) --- */
+.list-view {
+    -fx-background-color: white;
+    -fx-border-color: #E0E0E0;
+    -fx-border-width: 1px;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+}
+.list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 10px;
+    -fx-font-size: 14px;
+    -fx-text-fill: #333333;
+    -fx-border-color: #F0F0F0;
+    -fx-border-width: 0 0 1px 0; /* خط جداکننده بین آیتم‌ها */
+}
+.list-cell:last-child { /* آخرین آیتم لیست بدون خط جداکننده زیرش */
+    -fx-border-width: 0;
+}
+.list-cell:filled:selected { /* آیتم انتخاب شده */
+    -fx-background-color: #FEEAEA; /* صورتی خیلی کمرنگ */
+    -fx-text-fill: #333333;
+}
+.list-cell:filled:hover { /* آیتم در حالت هاور */
+    -fx-background-color: #F5F5F5; /* خاکستری روشن */
+    -fx-cursor: hand;
+}
+

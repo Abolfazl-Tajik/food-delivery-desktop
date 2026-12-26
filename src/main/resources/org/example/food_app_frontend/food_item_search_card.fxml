@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="TOP_CENTER" prefHeight="280.0" prefWidth="220.0" spacing="8.0" style="-fx-background-color: white; -fx-background-radius: 7px; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 8, 0.2, 0, 1); -fx-border-radius: 7px; -fx-border-color: #edbed5;" stylesheets="@../../../buyer_dashboard.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.food_app_frontend.FoodItemSearchCardController">
+    <padding><Insets bottom="10" left="10" right="10" top="10" /></padding>
+    <ImageView fx:id="foodImageView" fitHeight="140.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true" />
+    <Label fx:id="foodNameLabel" alignment="CENTER" contentDisplay="CENTER" prefHeight="22.0" prefWidth="194.0" text="نام غذا" wrapText="true">
+        <font><Font name="System Bold" size="18.0" /></font>
+    </Label>
+    <Label fx:id="foodDescriptionLabel" alignment="CENTER" contentDisplay="CENTER" prefHeight="18.0" prefWidth="170.0" text="توضیحات غذا..." textFill="#555555" wrapText="true">
+      <font>
+         <Font size="14.0" />
+      </font></Label>
+   <Label fx:id="RestaurantNameLabel" text="نام رستوران">
+      <font>
+         <Font size="14.0" />
+      </font></Label>
+    <Label fx:id="priceLabel" text="قیمت : 0 تومان" textFill="#00796b">
+        <font><Font name="System Bold" size="14.0" /></font>
+    </Label>
+    <Button onAction="#handleGoToMenu" styleClass="add-to-Acart-btn" text="مشاهده رستوران">
+      <VBox.margin>
+         <Insets bottom="5.0" />
+      </VBox.margin>
+      <cursor>
+         <Cursor fx:constant="HAND" />
+      </cursor></Button>
+</VBox>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="TOP_CENTER" nodeOrientation="RIGHT_TO_LEFT" spacing="15.0" style="-fx-background-color: #ffffff;" stylesheets="@../../../buyer_dashboard.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.food_app_frontend.ReviewFormController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+    <children>
+        <Label text="ثبت نظر">
+            <font>
+                <Font name="System Bold" size="22.0" />
+            </font>
+        </Label>
+        <Label text="امتیاز شما:" />
+        <HBox fx:id="ratingStars" alignment="CENTER" spacing="5.0" />
+        <TextArea fx:id="commentArea" prefHeight="150.0" promptText="نظر خود را اینجا بنویسید..." wrapText="true" />
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Button onAction="#handleUploadImages" styleClass="main-btn" text="آپلود عکس" />
+                <Label text="(اختیاری)" textFill="#888888" />
+            </children>
+        </HBox>
+        <ScrollPane prefHeight="120.0" style="-fx-background-color: #eeeeee;">
+            <content>
+                <FlowPane fx:id="imagePreviewPane" hgap="10.0" vgap="10.0">
+                    <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                    </padding>
+                </FlowPane>
+            </content>
+        </ScrollPane>
+        <Button onAction="#handleSubmit" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-size: 16px; -fx-background-radius: 8px;" text="ثبت نهایی نظر">
+         <cursor>
+            <Cursor fx:constant="HAND" />
+         </cursor></Button>
+        <Label fx:id="statusLabel" />
+    </children>
+</VBox>

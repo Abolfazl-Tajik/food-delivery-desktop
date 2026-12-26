@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="TOP_CENTER" spacing="20.0" styleClass="content-pane" stylesheets="@../../../SellerDashboard.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.food_app_frontend.SellerMenuManagementController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+
+    <Label styleClass="title-label" text="مدیریت منوها" />
+
+    <HBox alignment="CENTER_RIGHT" spacing="10.0">
+        <ComboBox fx:id="restaurantComboBox" prefWidth="250.0" promptText="یک رستوران انتخاب کنید" />
+        <Label prefHeight="19.0" prefWidth="110.0" styleClass="text-dark" text="انتخاب رستوران: ">
+         <font>
+            <Font size="14.0" />
+         </font></Label>
+        <Button fx:id="btnRefreshMenus" mnemonicParsing="false" onAction="#handleRefreshMenus" styleClass="button" text="بارگذاری مجدد منوها" />
+    </HBox>
+
+    <HBox alignment="TOP_LEFT" spacing="20.0">
+        <VBox prefWidth="300.0" spacing="10.0">
+            <Label alignment="CENTER_RIGHT" prefHeight="27.0" prefWidth="191.0" styleClass="subtitle-label" text="منوهای رستوران" />
+            <ListView fx:id="menuListView" prefHeight="200.0" prefWidth="280.0" />
+            <HBox spacing="10.0">
+                <Button fx:id="btnCreateMenu" mnemonicParsing="false" onAction="#handleCreateMenu" prefHeight="36.0" prefWidth="102.0" styleClass="button" text="ایجاد منو" />
+                <TextField fx:id="txtNewMenuTitle" alignment="CENTER_RIGHT" prefHeight="36.0" prefWidth="199.0" promptText="عنوان منوی جدید" HBox.hgrow="ALWAYS" />
+            </HBox>
+            <Button fx:id="btnDeleteMenu" mnemonicParsing="false" onAction="#handleDeleteMenu" styleClass="button-danger" text="حذف منوی انتخاب شده" visible="false" />
+        </VBox>
+
+        <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+            <Label fx:id="currentMenuLabel" styleClass="subtitle-label" text="آیتم‌های غذایی منوی: [منو را انتخاب کنید]" />
+            <HBox alignment="TOP_CENTER" spacing="10.0">
+                <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                    <Label alignment="CENTER_RIGHT" prefHeight="19.0" prefWidth="217.0" styleClass="text-dark" text="غذاهای موجود در رستوران:" />
+                    <ListView fx:id="restaurantFoodItemsListView" prefHeight="250.0" prefWidth="250.0" />
+                </VBox>
+
+                <VBox alignment="CENTER" spacing="10.0">
+                    <Button fx:id="btnAddItemToMenu" mnemonicParsing="false" onAction="#handleAddItemToMenu" styleClass="button" text="&lt;-- اضافه کردن" />
+                    <Button fx:id="btnRemoveItemFromMenu" mnemonicParsing="false" onAction="#handleRemoveItemFromMenu" styleClass="button-danger" text="حذف کردن --&gt;" />
+                </VBox>
+
+                <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                    <Label alignment="CENTER_RIGHT" prefHeight="19.0" prefWidth="208.0" styleClass="text-dark" text="غذاهای موجود در این منو:" />
+                    <ListView fx:id="menuFoodItemsListView" prefHeight="250.0" prefWidth="250.0" />
+                </VBox>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <Label fx:id="lblMessage" styleClass="text-error" />
+</VBox>

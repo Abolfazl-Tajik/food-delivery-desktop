@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="TOP_CENTER" prefHeight="202.0" prefWidth="438.0" spacing="20.0" style="-fx-background-color: #f5f5f5;" stylesheets="@../../../buyer_dashboard.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.food_app_frontend.PaymentPageController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+    <children>
+        <Label text="روش پرداخت را انتخاب کنید">
+            <font>
+                <Font name="System Bold" size="20.0" />
+            </font>
+        </Label>
+        <VBox alignment="CENTER" nodeOrientation="RIGHT_TO_LEFT" spacing="10.0">
+            <fx:define>
+                <ToggleGroup fx:id="paymentToggleGroup" />
+            </fx:define>
+            <children>
+                <RadioButton fx:id="walletRadio" mnemonicParsing="false" selected="true" text="پرداخت از کیف پول">
+               <toggleGroup>
+                  <ToggleGroup fx:id="paymentToggleGroup" />
+               </toggleGroup></RadioButton>
+                <RadioButton fx:id="onlineRadio" mnemonicParsing="false" text="پرداخت آنلاین" toggleGroup="$paymentToggleGroup" />
+            </children>
+        </VBox>
+        <Button onAction="#handlePay" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-size: 16px;" text="پرداخت نهایی">
+         <VBox.margin>
+            <Insets top="5.0" />
+         </VBox.margin>
+         <cursor>
+            <Cursor fx:constant="HAND" />
+         </cursor></Button>
+        <Label fx:id="statusLabel" />
+    </children>
+</VBox>

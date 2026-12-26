@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="114.0" prefWidth="178.0" styleClass="kw-card" stylesheets="@../../../buyer_dashboard.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.food_app_frontend.KeywordCardController"  onMouseClicked="#handleCardClick">
+    <children>
+        <ImageView fx:id="keywordImageView" fitHeight="87.0" fitWidth="177.0" pickOnBounds="true" preserveRatio="true" styleClass="kw-img" />
+        <Label fx:id="keywordLabel" alignment="CENTER" prefHeight="26.0" prefWidth="179.0" styleClass="kw-label" text="نام دسته‌بندی" textFill="WHITE">
+            <font>
+                <Font size="18.0" />
+            </font>
+        </Label>
+    </children>
+    <cursor>
+        <Cursor fx:constant="HAND" />
+    </cursor>
+    <fx:define>
+        <Insets fx:id="margin" left="20.0" right="20.0" />
+    </fx:define>
+</VBox>

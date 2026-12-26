@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="TOP_CENTER" spacing="20.0" styleClass="content-pane" stylesheets="@../../../SellerDashboard.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.food_app_frontend.SellerFoodItemManagementController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+
+    <Label styleClass="title-label" text="مدیریت غذاها" />
+
+    <HBox alignment="CENTER_RIGHT" spacing="10.0">
+        <ComboBox fx:id="restaurantComboBox" prefWidth="250.0" promptText="یک رستوران انتخاب کنید" />
+        <Label prefHeight="19.0" prefWidth="125.0" styleClass="text-dark" text="انتخاب رستوران: " />
+        <Button fx:id="btnRefresh" mnemonicParsing="false" onAction="#handleRefreshFoodItems" styleClass="button" text="بارگذاری مجدد غذاها" />
+        <Button fx:id="btnAddFoodItem" mnemonicParsing="false" onAction="#handleAddFoodItem" styleClass="button" text="افزودن غذای جدید" />
+    </HBox>
+
+    <ListView fx:id="foodItemListView" prefHeight="250.0" prefWidth="200.0" />
+
+    <HBox alignment="CENTER_RIGHT" spacing="10.0">
+        <Label fx:id="formTitleLabel" alignment="CENTER_RIGHT" styleClass="subtitle-label" text="افزودن غذای جدید" />
+        <Button fx:id="btnDeleteFoodItem" mnemonicParsing="false" onAction="#handleDeleteFoodItem" styleClass="button" text="حذف غذای انتخاب شده" visible="false" />
+    </HBox>
+
+
+    <GridPane alignment="TOP_RIGHT" hgap="10.0" vgap="10.0">
+        <columnConstraints>
+            <ColumnConstraints halignment="RIGHT" maxWidth="398.4" minWidth="125.59998474121096" prefWidth="199.20001220703125" />
+            <ColumnConstraints maxWidth="345.599951171875" minWidth="54.39998779296877" prefWidth="119.19998779296876" />
+         <ColumnConstraints maxWidth="210.4000122070313" minWidth="78.40000000000003" prefWidth="191.99997558593748" />
+         <ColumnConstraints maxWidth="185.5999755859375" minWidth="85.60004882812495" prefWidth="185.5999755859375" />
+        </columnConstraints>
+        <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+        </rowConstraints>
+
+        <Label styleClass="text-dark" text="نام غذا:" GridPane.columnIndex="3" />
+        <TextField fx:id="txtName" alignment="CENTER_RIGHT" promptText="نام غذا" GridPane.columnIndex="2" />
+
+        <Label alignment="CENTER_RIGHT" styleClass="text-dark" text="تصویر:" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+        <TextField fx:id="txtImageBase64" alignment="CENTER_RIGHT" promptText="تصویر غذا (اختیاری)" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+        <Button fx:id="btnChooseImage" mnemonicParsing="false" onAction="#handleChooseImage" prefHeight="36.0" prefWidth="121.0" styleClass="button" text="انتخاب عکس" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+        <Label fx:id="lblImageFileName" prefHeight="19.0" prefWidth="106.0" styleClass="text-light" text="فایلی انتخاب نشده" GridPane.rowIndex="1" />
+
+        <Label styleClass="text-dark" text="توضیحات:" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+        <TextArea fx:id="txtDescription" nodeOrientation="RIGHT_TO_LEFT" prefHeight="70.0" promptText="توضیحات غذا" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+
+        <Label styleClass="text-dark" text="قیمت (ریال):" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+        <TextField fx:id="txtPrice" alignment="CENTER_RIGHT" promptText="مثال: 120000" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+
+        <Label styleClass="text-dark" text="موجودی:" GridPane.columnIndex="3" GridPane.rowIndex="4" />
+        <TextField fx:id="txtSupply" alignment="CENTER_RIGHT" promptText="مثال: 100" GridPane.columnIndex="2" GridPane.rowIndex="4" />
+
+        <Label styleClass="text-dark" text="کلمات کلیدی (با کاما جدا کنید):" GridPane.columnIndex="3" GridPane.rowIndex="5" />
+        <TextField fx:id="txtKeywords" alignment="CENTER_RIGHT" promptText="مثال: ایرانی، کباب، غذای اصلی" GridPane.columnIndex="2" GridPane.rowIndex="5" />
+
+        <HBox alignment="TOP_RIGHT" spacing="10.0" GridPane.columnIndex="2" GridPane.rowIndex="6">
+            <Button fx:id="btnSaveFoodItem" mnemonicParsing="false" onAction="#handleSaveFoodItem" styleClass="button" text="ذخیره" />
+            <Button fx:id="btnCancelEdit" mnemonicParsing="false" onAction="#handleCancelEdit" styleClass="button" text="لغو" />
+        </HBox>
+    </GridPane>
+
+    <Label fx:id="lblMessage" styleClass="text-error" />
+</VBox>

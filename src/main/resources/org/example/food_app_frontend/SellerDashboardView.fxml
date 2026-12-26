@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane fx:id="mainBorderPane" prefHeight="768.0" prefWidth="1366.0" stylesheets="@../../../SellerDashboard.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.food_app_frontend.SellerDashboardController">
+    <left>
+        <VBox alignment="TOP_CENTER" prefWidth="200.0" spacing="20.0" styleClass="sidebar">
+            <padding>
+                <Insets bottom="20.0" left="10.0" right="10.0" top="20.0" />
+            </padding>
+            <Label styleClass="sidebar-title" text="پنل فروشنده">
+                <font>
+                    <Font name="System Bold" size="24.0" />
+                </font>
+                <VBox.margin>
+                    <Insets bottom="30.0" />
+                </VBox.margin>
+            </Label>
+            <Button fx:id="btnMyRestaurants" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleMyRestaurantsClick" styleClass="sidebar-button" text="رستوران‌های من" />
+            <Button fx:id="btnFoodItems" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleFoodItemsClick" styleClass="sidebar-button" text="مدیریت غذاها" />
+            <Button fx:id="btnMenus" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleMenusClick" styleClass="sidebar-button" text="مدیریت منوها" />
+            <Button fx:id="btnOrders" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleOrdersClick" styleClass="sidebar-button" text="مدیریت سفارشات" />
+
+            <Button fx:id="btnProfile" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleShowProfileClicked" styleClass="sidebar-button" text="ویرایش پروفایل" />
+
+            <Button fx:id="btnLogout" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleLogoutClick" styleClass="sidebar-button" text="خروج">
+                <VBox.margin>
+                    <Insets top="50.0" />
+                </VBox.margin>
+            </Button>
+        </VBox>
+    </left>
+    <center>
+        <StackPane fx:id="contentArea" styleClass="content-area">
+            <BorderPane.margin>
+                <Insets />
+            </BorderPane.margin>
+        </StackPane>
+    </center>
+    <top>
+        <HBox alignment="CENTER_RIGHT" prefHeight="60.0" styleClass="top-bar">
+            <padding>
+                <Insets left="20.0" right="20.0" />
+            </padding>
+            <Label fx:id="lblSellerName" styleClass="admin-name-label" text="فروشنده: [نام فروشنده]">
+                <font>
+                    <Font size="18.0" />
+                </font>
+            </Label>
+        </HBox>
+    </top>
+</BorderPane>

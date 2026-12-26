@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<TabPane nodeOrientation="RIGHT_TO_LEFT" stylesheets="@../../../buyer_dashboard.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.food_app_frontend.WalletPageController">
+    <tabs>
+        <Tab text="شارژ کیف پول">
+            <content>
+                <VBox alignment="CENTER" spacing="15.0">
+                    <Label text="مبلغ مورد نظر را وارد کنید (تومان)">
+                  <font>
+                     <Font size="18.0" />
+                  </font></Label>
+                    <TextField fx:id="amountField" maxWidth="243.0" prefHeight="40.0" prefWidth="243.0" promptText="مثلا: 50000" styleClass="in_input" />
+                    <Button onAction="#handleTopUp" prefHeight="34.0" prefWidth="139.0" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-background-radius: 10px;" text="پرداخت و شارژ" />
+                    <Label fx:id="topUpStatusLabel" />
+                </VBox>
+            </content>
+        </Tab>
+
+        <Tab text="تاریخچه تراکنش‌ها">
+            <content>
+                <TableView fx:id="transactionsTable">
+                    <columns>
+                        <TableColumn fx:id="transIdColumn" text="ID" />
+                        <TableColumn fx:id="transOrderIdColumn" text="شماره سفارش" />
+                        <TableColumn fx:id="transMethodColumn" text="روش" />
+                        <TableColumn fx:id="transStatusColumn" text="وضعیت" />
+                    </columns>
+                </TableView>
+            </content>
+        </Tab>
+
+        <Tab text="تاریخچه سفارشات">
+            <content>
+                <VBox spacing="10">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10" />
+                    </padding>
+                    <Button onAction="#handleRefreshOrders" styleClass="main-btn" text="به‌روزرسانی لیست">
+                  <VBox.margin>
+                     <Insets left="10.0" top="10.0" />
+                  </VBox.margin></Button>
+                    <TableView fx:id="ordersTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="orderIdColumn" text="شماره سفارش" />
+                            <TableColumn fx:id="orderPriceColumn" text="مبلغ پرداختی" />
+                            <TableColumn fx:id="orderStatusColumn" text="وضعیت" />
+                            <TableColumn fx:id="orderDateColumn" text="تاریخ" />
+                            <TableColumn fx:id="orderReviewColumn" text="عملیات" />
+                        </columns>
+                    </TableView>
+                </VBox>
+            </content>
+        </Tab>
+        <Tab text="نظرات من">
+            <content>
+                <TableView fx:id="myReviewsTable">
+                    <columns>
+                        <TableColumn fx:id="reviewCommentColumn" prefWidth="300" text="نظر" />
+                        <TableColumn fx:id="reviewRatingColumn" text="امتیاز" />
+                        <TableColumn fx:id="reviewActionsColumn" prefWidth="150" text="عملیات" />
+                    </columns>
+                </TableView>
+            </content>
+        </Tab>
+    </tabs>
+</TabPane>

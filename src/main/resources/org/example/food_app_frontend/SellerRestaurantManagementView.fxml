@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="TOP_CENTER" spacing="20.0" styleClass="content-pane" stylesheets="@../../../SellerDashboard.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.food_app_frontend.SellerRestaurantManagementController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+
+    <Label styleClass="title-label" text="مدیریت رستوران‌ها" />
+
+    <HBox alignment="CENTER_RIGHT" spacing="10.0">
+        <Button fx:id="btnRefresh" mnemonicParsing="false" onAction="#loadRestaurants" styleClass="button" text="بارگذاری مجدد" />
+        <Button fx:id="btnAddRestaurant" mnemonicParsing="false" onAction="#handleAddRestaurant" styleClass="button" text="افزودن رستوران جدید" />
+    </HBox>
+
+    <ListView fx:id="restaurantListView" prefHeight="200.0" prefWidth="200.0" />
+
+    <Label fx:id="formTitleLabel" alignment="CENTER_RIGHT" styleClass="subtitle-label" text="افزودن رستوران جدید" />
+
+    <GridPane alignment="TOP_RIGHT" hgap="10.0" vgap="10.0">
+        <columnConstraints>
+            <ColumnConstraints halignment="RIGHT" maxWidth="332.0000366210937" minWidth="155.200048828125" prefWidth="332.0000366210937" />
+            <ColumnConstraints maxWidth="295.199951171875" minWidth="104.80002441406253" prefWidth="113.59999999999997" />
+            <ColumnConstraints maxWidth="113.5999755859375" minWidth="104.79998779296875" prefWidth="105.59999999999997" /> </columnConstraints>
+        <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+        </rowConstraints>
+
+        <Label styleClass="text-dark" text="نام رستوران:" GridPane.columnIndex="1" />
+        <TextField fx:id="txtName" alignment="CENTER_RIGHT" promptText="نام رستوران" />
+
+        <Label styleClass="text-dark" text="آدرس:" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+        <TextField fx:id="txtAddress" alignment="CENTER_RIGHT" promptText="آدرس کامل" GridPane.rowIndex="1" />
+
+        <Label styleClass="text-dark" text="شماره تماس:" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+        <TextField fx:id="txtPhone" alignment="CENTER_RIGHT" promptText="شماره تلفن" GridPane.rowIndex="2" />
+
+        <Label prefHeight="19.0" prefWidth="35.0" styleClass="text-dark" text="لوگو:" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+        <TextField fx:id="txtLogoBase64" alignment="CENTER_RIGHT" prefWidth="216.0" promptText="لوگو (اختیاری)" GridPane.rowIndex="3" />
+        <Button fx:id="btnChooseLogo" mnemonicParsing="false" onAction="#handleChooseLogo" styleClass="button" text="انتخاب عکس" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+        <Label styleClass="text-dark" text="مالیات (درصد):" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+        <TextField fx:id="txtTaxFee" alignment="CENTER_RIGHT" promptText="مثال: 9" GridPane.rowIndex="4" />
+
+        <Label styleClass="text-dark" text="هزینه اضافی (ریال):" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+        <TextField fx:id="txtAdditionalFee" alignment="CENTER_RIGHT" promptText="مثال: 5000" GridPane.rowIndex="5" />
+
+        <HBox alignment="TOP_RIGHT" spacing="10.0" GridPane.rowIndex="6">
+            <Button fx:id="btnSaveRestaurant" mnemonicParsing="false" onAction="#handleSaveRestaurant" styleClass="button" text="ذخیره" />
+            <Button fx:id="btnCancelEdit" mnemonicParsing="false" onAction="#handleCancelEdit" styleClass="button" text="لغو" />
+        </HBox>
+    </GridPane>
+
+    <Label fx:id="lblMessage" styleClass="text-error" />
+</VBox>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="TOP_CENTER" prefHeight="700.0" prefWidth="1100.0" spacing="20.0" styleClass="content-area" stylesheets="@../../../SellerDashboard.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.food_app_frontend.AdminCouponManagementController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+    <Label styleClass="header-label" text="مدیریت کوپن‌ها">
+        <font>
+            <Font name="System Bold" size="24.0" />
+        </font>
+    </Label>
+
+    <HBox alignment="CENTER_RIGHT" spacing="10.0">
+        <Button fx:id="btnDeleteCoupon" mnemonicParsing="false" onAction="#handleDeleteCouponClick" text="حذف کوپن" />
+        <Button fx:id="btnEditCoupon" mnemonicParsing="false" onAction="#handleEditCouponClick" text="ویرایش کوپن" />
+        <Button fx:id="btnCreateCoupon" mnemonicParsing="false" onAction="#handleCreateCouponClick" text="ایجاد کوپن جدید" />
+    </HBox>
+
+    <TableView fx:id="couponTable" prefHeight="187.0" prefWidth="1060.0" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" prefWidth="50.0" text="شناسه" />
+            <TableColumn fx:id="colCouponCode" prefWidth="120.0" text="کد کوپن" />
+            <TableColumn fx:id="colType" prefWidth="80.0" text="نوع" />
+            <TableColumn fx:id="colValue" prefWidth="80.0" text="مقدار" />
+            <TableColumn fx:id="colMinPrice" prefWidth="100.0" text="حداقل خرید" />
+            <TableColumn fx:id="colUserCount" prefWidth="100.0" text="تعداد مجاز" />
+            <TableColumn fx:id="colStartDate" prefWidth="120.0" text="تاریخ شروع" />
+            <TableColumn fx:id="colEndDate" prefWidth="120.0" text="تاریخ پایان" />
+            <TableColumn fx:id="colActive" prefWidth="70.0" text="فعال" />
+            <TableColumn fx:id="colTimesUsed" prefWidth="100.0" text="دفعات استفاده" />
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+        </columnResizePolicy>
+    </TableView>
+
+    <VBox fx:id="couponFormContainer" nodeOrientation="RIGHT_TO_LEFT" spacing="10.0" styleClass="form-container" visible="false">
+        <padding>
+            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+        </padding>
+        <Label fx:id="lblFormTitle" styleClass="form-title" text="ایجاد کوپن جدید">
+            <font>
+                <Font size="18.0" />
+            </font>
+        </Label>
+        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+            <Label text="کد کوپن:" />
+            <TextField fx:id="txtCouponCode" promptText="مثال: SUMMER20" HBox.hgrow="ALWAYS" />
+        </HBox>
+        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+            <Label text="نوع:" />
+            <ComboBox fx:id="cmbType" prefWidth="150.0" promptText="FIXED/PERCENT" />
+        </HBox>
+        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+            <Label text="مقدار:" />
+            <TextField fx:id="txtValue" promptText="مثال: 10000 یا 15.0" HBox.hgrow="ALWAYS" />
+        </HBox>
+        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+            <Label text="حداقل خرید:" />
+            <TextField fx:id="txtMinPrice" promptText="مثال: 50000" HBox.hgrow="ALWAYS" />
+        </HBox>
+        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+            <Label text="تعداد مجاز:" />
+            <TextField fx:id="txtUserCount" promptText="مثال: 100" HBox.hgrow="ALWAYS" />
+        </HBox>
+        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+            <Label text="تاریخ شروع:" />
+            <DatePicker fx:id="dpStartDate" promptText="YYYY-MM-DD" HBox.hgrow="ALWAYS" />
+        </HBox>
+        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+            <Label text="تاریخ پایان:" />
+            <DatePicker fx:id="dpEndDate" promptText="YYYY-MM-DD" HBox.hgrow="ALWAYS" />
+        </HBox>
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <Button mnemonicParsing="false" onAction="#handleSaveCoupon" text="ذخیره" />
+            <Button mnemonicParsing="false" onAction="#handleCancelCouponEdit" text="لغو" />
+        </HBox>
+    </VBox>
+</VBox>

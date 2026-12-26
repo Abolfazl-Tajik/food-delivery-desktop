@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="TOP_CENTER" spacing="20.0" styleClass="content-pane" stylesheets="@../../../SellerDashboard.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.food_app_frontend.SellerOrderManagementController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+
+    <Label styleClass="title-label" text="مدیریت سفارشات" />
+
+    <HBox alignment="CENTER_RIGHT" spacing="10.0">
+        <Button fx:id="btnRefreshOrders" mnemonicParsing="false" onAction="#handleRefreshOrders" styleClass="button" text="بارگذاری مجدد سفارشات" />
+        <ComboBox fx:id="restaurantComboBox" prefWidth="250.0" promptText="یک رستوران انتخاب کنید" />
+        <Label styleClass="text-dark" text="انتخاب رستوران: " />
+    </HBox>
+
+    <TableView fx:id="orderTableView" prefHeight="300.0" prefWidth="200.0">
+        <columns>
+            <TableColumn fx:id="colOrderId" prefWidth="75.0" text="شناسه سفارش" />
+            <TableColumn fx:id="colCustomer" prefWidth="120.0" text="مشتری" />
+            <TableColumn fx:id="colAddress" prefWidth="200.0" text="آدرس تحویل" />
+            <TableColumn fx:id="colPrice" prefWidth="100.0" text="مبلغ نهایی" />
+            <TableColumn fx:id="colStatus" prefWidth="120.0" text="وضعیت" />
+            <TableColumn fx:id="colCreatedAt" prefWidth="150.0" text="تاریخ ثبت" />
+            <TableColumn fx:id="colItems" prefWidth="250" text="آیتم‌های سفارش" />
+        </columns>
+    </TableView>
+
+    <VBox alignment="TOP_RIGHT" spacing="10.0">
+        <Label alignment="CENTER_RIGHT" prefHeight="27.0" prefWidth="421.0" styleClass="subtitle-label" text="جزئیات سفارش انتخاب شده" />
+        <GridPane alignment="TOP_RIGHT" hgap="10.0" vgap="5.0">
+            <columnConstraints>
+                <ColumnConstraints halignment="RIGHT" maxWidth="309.59998779296876" minWidth="124.800048828125" prefWidth="269.59998779296876" />
+                <ColumnConstraints maxWidth="245.599951171875" minWidth="61.600012207031284" prefWidth="101.60001220703128" />
+            </columnConstraints>
+            <Label alignment="CENTER_RIGHT" styleClass="text-dark" text="شناسه سفارش:" GridPane.columnIndex="1" />
+            <Label fx:id="lblOrderId" styleClass="text-medium" />
+
+            <Label styleClass="text-dark" text="مشتری (ID):" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Label fx:id="lblCustomerId" styleClass="text-medium" GridPane.rowIndex="1" />
+
+            <Label styleClass="text-dark" text="آدرس تحویل:" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <TextArea fx:id="txtDeliveryAddress" editable="false" prefHeight="50" style="-fx-control-inner-background: #f8f8f8;" wrapText="true" GridPane.rowIndex="2" />
+
+            <Label styleClass="text-dark" text="وضعیت فعلی:" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            <Label fx:id="lblCurrentStatus" styleClass="text-medium" GridPane.rowIndex="3" />
+
+            <Label styleClass="text-dark" text="مبلغ خام:" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+            <Label fx:id="lblRawPrice" styleClass="text-medium" GridPane.rowIndex="4" />
+
+            <Label styleClass="text-dark" text="مالیات:" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+            <Label fx:id="lblTaxFee" styleClass="text-medium" GridPane.rowIndex="5" />
+
+            <Label styleClass="text-dark" text="هزینه اضافی:" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+            <Label fx:id="lblAdditionalFee" styleClass="text-medium" GridPane.rowIndex="6" />
+
+            <Label styleClass="text-dark" text="هزینه پیک:" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+            <Label fx:id="lblCourierFee" styleClass="text-medium" GridPane.rowIndex="7" />
+
+            <Label styleClass="text-dark" text="مبلغ قابل پرداخت:" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+            <Label fx:id="lblPayPrice" styleClass="text-medium" GridPane.rowIndex="8" />
+
+            <Label styleClass="text-dark" text="تاریخ ثبت:" GridPane.columnIndex="1" GridPane.rowIndex="9" />
+            <Label fx:id="lblCreatedAt" styleClass="text-medium" GridPane.rowIndex="9" />
+
+            <Label styleClass="text-dark" text="آیتم‌های سفارش:" GridPane.columnIndex="1" GridPane.rowIndex="11" />
+            <ListView fx:id="orderItemsListView" prefHeight="80.0" style="-fx-background-color: #f8f8f8;" GridPane.rowIndex="11" />
+         <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+         </rowConstraints>
+
+        </GridPane>
+
+        <HBox alignment="CENTER_RIGHT" prefWidth="478.0" spacing="10.0">
+            <Button fx:id="btnUpdateStatus" mnemonicParsing="false" onAction="#handleUpdateOrderStatus" prefHeight="36.0" prefWidth="158.0" styleClass="button" text="بروزرسانی وضعیت" />
+            <ChoiceBox fx:id="statusChoiceBox" prefWidth="150.0" />
+            <Label alignment="CENTER_RIGHT" prefHeight="19.0" prefWidth="97.0" styleClass="text-dark" text="تغییر وضعیت به:" />
+        </HBox>
+    </VBox>
+
+    <Label fx:id="lblMessage" styleClass="text-error" />
+</VBox>

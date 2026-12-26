@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="TOP_CENTER" prefHeight="700.0" prefWidth="1100.0" spacing="20.0" styleClass="content-area" stylesheets="@../../../SellerDashboard.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.food_app_frontend.AdminOrderManagementController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+    <Label styleClass="header-label" text="مدیریت سفارشات">
+        <font>
+            <Font name="System Bold" size="24.0" />
+        </font>
+    </Label>
+
+    <GridPane alignment="CENTER_RIGHT" hgap="15.0" vgap="10.0">
+        <columnConstraints>
+            <ColumnConstraints hgrow="NEVER" maxWidth="332.8000030517578" minWidth="60.0" prefWidth="213.59999694824216" />
+            <ColumnConstraints hgrow="ALWAYS" maxWidth="363.2000183105469" minWidth="92.79999694824221" prefWidth="214.8000030517578" />
+            <ColumnConstraints hgrow="NEVER" maxWidth="329.6000366210937" minWidth="60.0" prefWidth="139.00001831054686" />
+            <ColumnConstraints hgrow="ALWAYS" maxWidth="337.599951171875" minWidth="83.39996337890625" prefWidth="90.5999755859375" />
+            <ColumnConstraints hgrow="NEVER" maxWidth="226.39999999999998" minWidth="48.79996337890623" prefWidth="75.20003662109377" />
+            <ColumnConstraints hgrow="ALWAYS" maxWidth="242.4000366210937" minWidth="56.599926757812455" prefWidth="100.39996337890625" />
+            <ColumnConstraints hgrow="NEVER" maxWidth="152.00007324218745" minWidth="80.0" prefWidth="128.79999999999995" />
+        </columnConstraints>
+        <rowConstraints>
+            <RowConstraints vgrow="NEVER" />
+            <RowConstraints vgrow="NEVER" />
+        </rowConstraints>
+
+        <Label text="جستجو (نام آیتم):" GridPane.columnIndex="1" />
+        <TextField fx:id="txtSearch" alignment="CENTER_RIGHT" promptText="نام آیتم" />
+
+        <Label text="وضعیت:" GridPane.columnIndex="3" />
+        <ComboBox fx:id="cmbStatusFilter" prefWidth="150.0" promptText="همه" GridPane.columnIndex="2" />
+
+        <Label prefHeight="19.0" prefWidth="89.0" text="شناسه فروشنده:" GridPane.columnIndex="5" />
+        <TextField fx:id="txtVendorId" alignment="CENTER_RIGHT" prefHeight="27.0" prefWidth="191.0" promptText="شناسه" GridPane.columnIndex="4" />
+
+        <Button mnemonicParsing="false" onAction="#handleClearFilters" text="پاک کردن فیلترها" GridPane.columnIndex="6" GridPane.rowIndex="0" />
+
+
+        <Label text="شناسه مشتری:" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+        <TextField fx:id="txtCustomerId" alignment="CENTER_RIGHT" promptText="شناسه" GridPane.rowIndex="1" />
+
+        <Label alignment="CENTER_RIGHT" text="شناسه پیک:" GridPane.columnIndex="5" GridPane.rowIndex="1" />
+        <TextField fx:id="txtCourierId" alignment="CENTER_RIGHT" promptText="شناسه" GridPane.columnIndex="4" GridPane.rowIndex="1" />
+    </GridPane>
+
+    <TableView fx:id="orderTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" prefWidth="60.0" text="شناسه" />
+            <TableColumn fx:id="colDeliveryAddress" prefWidth="200.0" text="آدرس تحویل" />
+            <TableColumn fx:id="colCustomerId" prefWidth="100.0" text="شناسه مشتری" />
+            <TableColumn fx:id="colVendorId" prefWidth="100.0" text="شناسه فروشنده" />
+            <TableColumn fx:id="colItems" prefWidth="350.0" text="آیتم‌ها" />
+            <TableColumn fx:id="colRawPrice" prefWidth="100.0" text="قیمت اولیه" />
+            <TableColumn fx:id="colTaxFee" prefWidth="80.0" text="مالیات" />
+            <TableColumn fx:id="colAdditionalFee" prefWidth="80.0" text="هزینه اضافی" />
+            <TableColumn fx:id="colCourierFee" prefWidth="80.0" text="هزینه پیک" />
+            <TableColumn fx:id="colPayPrice" prefWidth="100.0" text="قیمت نهایی" />
+            <TableColumn fx:id="colCourierId" prefWidth="100.0" text="شناسه پیک" />
+            <TableColumn fx:id="colStatus" prefWidth="120.0" text="وضعیت" />
+            <TableColumn fx:id="colCreatedAt" prefWidth="150.0" text="تاریخ ایجاد" />
+            <TableColumn fx:id="colUpdatedAt" prefWidth="150.0" text="تاریخ بروزرسانی" />
+        </columns>
+    </TableView>
+</VBox>
